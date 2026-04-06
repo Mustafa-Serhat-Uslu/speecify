@@ -44,4 +44,51 @@ const IGNORE_LIST = [
  *            </body>;
  *            In this case, #content-1 should not be considered as a top level readable element.
  */
-export function getTopLevelReadableElementsOnPage(): HTMLElement[] {}
+export function getTopLevelReadableElementsOnPage(): HTMLElement[] {
+  const topLevelElements: Element[] = [];
+
+  // Helper function to check if an element has any non-whitespace text content
+  function hasReadableTextContent(element: Element): boolean {
+    return element.textContent && element.textContent.trim().length > 0;
+  }
+
+  // Helper function to check if an element is the only child of its parent
+  function isOnlyChild(element: Element): boolean {
+    return element.parentElement && element.parentElement.children.length === 1;
+  }
+
+  // Helper function to determine if an element contains another top-level readable element
+  function containsTopLevelReadableElement(element: Element): boolean {
+    return Array.from(element.children).some((child: Element) =>
+      topLevelElements.includes(child),
+    );
+  }
+
+  // Helper function to check if an element should be ignored
+  function isIgnoredElement(element: Element): boolean {
+    return IGNORE_LIST.includes(element.tagName);
+  }
+
+  // Recursively traverse the DOM tree starting from body
+  function traverse(element: Element) {
+    for (let child of element.children) {
+      // Check if the child is not in the ignore list, has readable text,
+      // is not the only child of its parent, and does not contain another top-level readable element
+      if (
+        !isIgnoredElement(child) &&
+        hasReadableTextContent(child) &&
+        !isOnlyChild(child) &&
+        !containsTopLevelReadableElement(child)
+      ) {
+        topLevelElements.push(child);
+      } else {
+        // Continue traversal if the current element is not top level readable
+        traverse(child);
+      }
+    }
+  }
+
+  traverse(document.body);
+
+  return topLevelElements as HTMLElement[];
+}
