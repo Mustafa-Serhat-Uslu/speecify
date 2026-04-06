@@ -1,4 +1,4 @@
-# Speechify Web Functional Test
+# Speechify Interview Web Functional Test
 
 ## Project Overview
 
@@ -7,10 +7,10 @@ Create a "Hover Player" feature. If a user hovers over a paragraph, a play butto
 The only requirement for correctness of functionality is that the core tests (unit and integration) pass, however making improvements to the solution is still encouraged.
 
 ### Example of Final Result
+
 Check out this demo video of a working prototype example of the final result:
 
 ![Example](demo.gif)
-
 
 ## Task Details
 
@@ -31,14 +31,18 @@ Check out this demo video of a working prototype example of the final result:
 1 Hour 30 Minutes
 
 ---
+
 ## Special Notes
+
 1. In case you have our [Speechify Chrome Extension](https://chromewebstore.google.com/detail/speechify-text-to-speech/ljflmlehinmoeknoonhibbjpldiijjmm?hl=en) installed in your browser, please disable it during this test to prevent confusion while trying to implement the simplified hover player functionality.
 2. Since the task relies on playwright for automated test and playwright dependencies are pretty big, we would recommend you to install Playwright dependencies first by running the 2nd step of the [Setup](#setup) below.
 
 ## Setup
+
 > Note: Please use a Chromium based browser.
+
 1. Clone the repository and run `npm install` to install the dependencies.
-    > Please use Node version 20.x.x.
+   > Please use Node version 20.x.x.
 2. Install playwright using `npx playwright install chromium --with-deps`.
 3. Run `npm test` to run unit tests via vite.
 4. Run `npm run playwright` to run integration test.
